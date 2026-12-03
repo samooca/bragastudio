@@ -1,0 +1,16 @@
+# Tipos MIME para o site 3D futuro (relatório: .gltf/.glb voltaram sem MIME)
+AddType model/gltf+json .gltf
+AddType model/gltf-binary .glb
+AddType application/wasm .wasm
+AddType text/javascript .js .mjs
+AddType image/webp .webp
+AddType image/avif .avif
+AddType font/woff2 .woff2
+
+# Compressão (não comprimir .glb/.wasm já binários otimizados é opcional; gzip em texto)
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/json model/gltf+json image/svg+xml
+</IfModule>
+
+DirectoryIndex index.html
+Options -Indexes
